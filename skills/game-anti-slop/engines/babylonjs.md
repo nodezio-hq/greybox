@@ -1,0 +1,2 @@
+# Babylon.js
+Choose the renderer/capabilities already used by the project. Use shared meshes, instances or thin instances where suited, with appropriate bounds and picking/collision ownership. Reuse materials; inspect scene and engine instrumentation to separate GPU and CPU cost. Use hardware scaling, shadow range and supported rendering pipeline controls for quality tiers. Release scene resources/observers on restart. Test touch, resize, quality toggles and target-browser compatibility; confirm APIs against installed version.

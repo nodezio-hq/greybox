@@ -1,0 +1,2 @@
+# Unity
+Keep current Built-in/URP/HDRP pipeline; don't mix pipeline-specific shaders or effects. Prefabs and ScriptableObjects may fit reusable content; keep ownership clear. Separate physics step and input sampling; profile CPU/GPU, GC allocations and rendering with native Profiler/Frame Debugger as available. Use batching/instancing, LOD, shadow distances and dynamic resolution only where supported and justified. Test input system in actual platform builds, scene reload and asset lifecycle. Verify Unity version/pipeline before choosing APIs.

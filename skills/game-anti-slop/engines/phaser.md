@@ -1,0 +1,2 @@
+# Phaser
+Use scenes with explicit preload/create/update lifecycle, asset atlas and pooling where warranted. Match physics configuration to platformer/top-down puzzle or arcade needs rather than forcing rigid-body simulation. Handle camera bounds, input scaling, resize/orientation and touch cancellation. Keep sprite draw calls, transparent overdraw and texture memory bounded; choose renderer/filtering appropriate for pixel art. Remove timers and events when scenes shut down, verify restart and menu transitions, profile actual supported browsers.

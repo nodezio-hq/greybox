@@ -1,0 +1,2 @@
+# Godot
+Use scenes/resources and signals with clear ownership. Distinguish _process presentation and _physics_process simulation; use InputMap rather than duplicating hard-coded inputs. For repeating 3D visuals consider MultiMesh and chunked culling; for 2D use the version-appropriate tilemap tools. Choose existing renderer or compatible one for target devices; expensive effects may be unavailable in Compatibility. Profile with representative play, verify scene transitions and signal cleanup. Confirm installed major version and export platform.
