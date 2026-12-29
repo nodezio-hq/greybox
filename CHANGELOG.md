@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0
+
+- `SKILL.md`: added working rules that cut rework and token use: staged builds, batching, small edits, cheapest check first and a short handoff file.
+
 ## 2.0.0
 
 - Repackaged as a Claude Code plugin; the skill also works as a plain folder.

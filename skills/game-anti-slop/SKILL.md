@@ -57,6 +57,19 @@ Strong: "Night-shift tram driver. Verb: brake. Early braking is safe but loses t
 
 If the user gave little direction, propose one contract with your reasoning and continue. Do not send a questionnaire.
 
+## Spend effort where it shows
+
+Most cost comes from rework, not from planning.
+
+- **Plan whole, build in stages.** Settle the contract and the full feature list first, so later stages do not undo earlier ones. Then group the gates into three or four stages: core verb, full loop, look and sound, polish.
+- **Stop only for what a person must feel or decide.** The main stop is after the core verb is playable: say how to run it and what to judge. If the user asked for the whole game in one go, continue and list what still needs their hands. Small tasks need no stages.
+- **Batch what is checked together.** Rules, scoring and restart can land in one pass. Keep a change separate when the next one depends on how it feels.
+- **Edit, don't rewrite.** Change the affected lines. Do not reprint whole files, or re-read ones that have not changed.
+- **Cheapest check first.** Tests and scanner, then console errors, then one gameplay screenshot per visual change. Never skip playing the loop to save tokens.
+- **Put tunables in one place** with units, so the user can adjust speed or jump height without another prompt.
+- **Two failed fixes means stop guessing.** Reproduce it, log the actual values, then change code.
+- **Leave a handoff on multi-stage work.** Keep a PROGRESS.md under about 40 lines: contract, done, evidence, blocked, next. A fresh session can then continue without the old chat.
+
 ## Read only what the task needs
 
 | Task | Read |
@@ -97,4 +110,3 @@ Each hit is a lead, not a verdict: open the line and judge it. A clean scan says
 - Ship reduced shake and flash options with the effect itself, not later on request.
 - Use only assets and audio the project has rights to. Do not copy another game's characters, music or distinctive art.
 - Stay in scope. Ask before engine migrations, new dependencies, save-format changes or deploys.
-- On long projects keep a short PROGRESS.md: baseline, done, evidence, blocked, next.
