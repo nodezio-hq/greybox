@@ -22,10 +22,10 @@ const FEEL = {
 const START = { x: 80, y: 290 };
 // name, gap before it, width, roof height
 const PLAN = [
-  ['build-game', 80, 330, 270], ['game-feel', 85, 310, 235], ['character-motion', 90, 380, 280],
-  ['touch-interactions', 80, 400, 240], ['procedural-world', 100, 380, 275], ['visual-vocabulary', 85, 400, 225],
-  ['effect-stack', 95, 320, 265], ['build-3d-scene', 90, 520, 270], ['name-that-effect', 90, 400, 215],
-  ['make-it-smooth', 100, 370, 250], ['audit-game', 90, 320, 280], ['fresh-eyes', 95, 560, 245],
+  ['build-game', 48, 330, 270], ['game-feel', 51, 310, 235], ['character-motion', 54, 380, 280],
+  ['touch-interactions', 48, 400, 240], ['procedural-world', 60, 380, 275], ['visual-vocabulary', 51, 400, 225],
+  ['effect-stack', 57, 320, 265], ['build-3d-scene', 54, 520, 270], ['name-that-effect', 54, 400, 215],
+  ['make-it-smooth', 60, 370, 250], ['audit-game', 54, 320, 280], ['fresh-eyes', 57, 560, 245],
 ];
 const ROOFS = [];
 let edge = 260;
@@ -35,7 +35,7 @@ const SOLIDS = [
   { x: -300, y: START.y, w: 560, h: 300, kind: 'base' }, ...ROOFS,
   { x: ROOFS[3].x + 210, y: ROOFS[3].y - 40, w: 46, h: 40, kind: 'crate' },
   { x: ROOFS[6].x + 190, y: ROOFS[6].y - 44, w: 46, h: 44, kind: 'crate' },
-  { x: ROOFS[8].x + ROOFS[8].w + 8, y: 238, w: 56, h: 8, kind: 'awning' },
+  { x: ROOFS[8].x + ROOFS[8].w + 8, y: 238, w: 36, h: 8, kind: 'awning' },
 ];
 
 const canvas = document.querySelector('#stage');
