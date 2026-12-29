@@ -1,4 +1,8 @@
-# Audit
+---
+name: audit-game
+description: Audits a game for generic, dishonest or broken parts and reports at most seven findings with evidence. Includes a catalog of 40 slop tells and a source scanner. Use for "review my game", "does this look AI-made?", "why is this boring?" or before a release.
+---
+# Audit a game
 
 Goal: tell the user the few things that most hold this game back, with evidence, in the order they should fix them.
 
@@ -9,8 +13,18 @@ Goal: tell the user the few things that most hold this game back, with evidence,
 3. **Mute it.** With effects off or ignored, is the core verb still interesting?
 4. **Look at a gameplay frame**, not the title screen. Shrink it to thumbnail size: can you still find the player, the threat and the goal?
 5. **Break it.** Mash inputs, hold opposite directions, lose focus mid-press, resize, pause during an effect, restart ten times.
-6. **Scan the source** with `slopscan.mjs`, then open each hit and drop the false ones.
-7. **Match findings** to IDs in [anti-patterns](anti-patterns.md). Something wrong without an ID is still a finding.
+6. **Scan the source** (below), then open each hit and drop the false ones.
+7. **Match findings** to IDs in the [slop catalog](references/slop-catalog.md). Something wrong without an ID is still a finding.
+
+## Scanner
+
+`scripts/slopscan.mjs`, in this skill's folder, finds tells visible in source: motion tied to frame rate, input read in the wrong loop, fake FPS counters, bloom on everything, stock fantasy text. It needs Node 18 or later, has no dependencies and only reads files.
+
+```bash
+node <skill-dir>/scripts/slopscan.mjs <game-dir>
+```
+
+Each hit is a lead, not a verdict. A clean scan says nothing about whether the game is fun. If Node is missing, skip it and say so.
 
 ## Severity
 

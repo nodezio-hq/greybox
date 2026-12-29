@@ -293,7 +293,7 @@ function main(argv) {
     for (const s of skipped) console.log(`Skipped ${s.file}: ${s.reason}`);
     if (!files) console.log('Nothing to scan here. This does not mean the project is clean.');
     else if (!findings.length) console.log('No source-level tells. Whether it is fun still has to be played.');
-    else console.log('Leads, not verdicts. IDs in brackets refer to references/anti-patterns.md.');
+    else console.log('Leads, not verdicts. IDs in brackets refer to references/slop-catalog.md.');
   }
   return failOn && findings.some((f) => LEVELS.indexOf(f.level) >= LEVELS.indexOf(failOn)) ? 1 : 0;
 }

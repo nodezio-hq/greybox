@@ -1,3 +1,7 @@
+---
+name: game-feel
+description: Tunes how a game responds, including jumps, acceleration, input buffering, hitstop, screen shake and follow camera, with starting values and frame-rate-safe formulas. Use when controls feel floaty, stiff, laggy or weightless, or hits have no impact.
+---
 # Game feel
 
 Tune with effects off, on the core verb, one parameter at a time. Expose constants wherever the project keeps its tunables and write the units beside them.
@@ -53,6 +57,10 @@ Input acknowledged → anticipation → action → contact (hitstop, flash, soun
 - Sound does more for impact than particles do. Add it earlier than feels natural.
 - Keep dealing damage, taking damage and success distinguishable with the picture blurred, and again with the sound off.
 - Rank the events. If a coin pickup and a boss kill get the same shake, neither means anything.
+
+## Camera
+
+Follow, look-ahead, speed FOV and shake are in [camera](references/camera.md).
 
 ## Test
 

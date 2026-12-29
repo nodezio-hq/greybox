@@ -1,8 +1,8 @@
 ---
-name: game-no-slop
-description: Stops games from looking, playing and reading like generic AI output. Use when building, designing, auditing, polishing or optimizing a playable game in 2D or 3D with any engine (Three.js, Babylon.js, Phaser, Godot, Unity, Unreal, plain canvas), including gameplay, game feel, levels, art direction, rendering, HUD, audio, game text, accessibility and performance. Also use when a game "feels floaty", "looks AI-made", "looks like a tech demo", "is boring", "has no juice" or "runs slow".
+name: build-game
+description: Plans and builds a playable 2D or 3D game in any engine (Three.js, Babylon.js, Phaser, Godot, Unity, Unreal, canvas) without the generic AI look. Use when making a new game, adding gameplay, levels, HUD, story text or sound to one, or when a game is "boring" or "just a tech demo".
 ---
-# Game No-Slop
+# Build a game
 
 Game slop is what comes out when nobody made a decision: a capsule on a grid, purple bloom, a score that goes up, "Embark on your journey". It runs, and nobody plays it twice.
 
@@ -22,10 +22,10 @@ A default chosen on purpose is fine. Minimal cubes, neon and purple are all legi
 
 - **New game:** inspect the project first; pick an engine only if none exists. Follow the gates below and build one vertical slice before expanding.
 - **Existing game:** reproduce actual play. Preserve mechanics, assets, save schema and controls. Change only what the request needs, and compare before and after.
-- **Audit ("does this look AI-made?", "review my game"):** follow [audit](references/audit.md). Report findings; do not edit unless asked.
-- **Feels bad:** start with [game feel](references/game-feel.md), and measure input-to-response before adding any effect.
+- **Audit ("does this look AI-made?", "review my game"):** use the `audit-game` skill. Report findings; do not edit unless asked.
+- **Feels bad:** use the `game-feel` skill, and measure input-to-response before adding any effect.
 - **Visual polish:** leave simulation and rules alone. Judge a representative scene in play, at the real camera distance.
-- **Optimization:** measure first, name the bottleneck (CPU, GPU, memory, streaming), then choose the remedy.
+- **Runs slowly:** use the `make-it-smooth` skill.
 - **Design only:** deliver decisions or findings; do not start implementing.
 
 ## Work in gates
@@ -37,7 +37,7 @@ Do not start a gate while the one before it is failing.
 3. **Make it feel right.** Tune the core verb until it is satisfying with effects off. This is where most of the time should go.
 4. **Make distinctive.** Two or three motifs from the fantasy; then silhouette, palette, scale, motion and sound that follow from them.
 5. **Make sustainable.** Measure the worst representative scene. Scale visuals only; never collisions, rules, difficulty or accessibility.
-6. **Verify.** Run the build, tests and [scanner](#scanner). Play the loop. Look at screenshots. Report action, expected, actual and what stayed untested.
+6. **Verify.** Run the build, tests and the `audit-game` scanner. Play the loop. Look at screenshots. Report action, expected, actual and what stayed untested.
 
 ### Experience contract
 
@@ -74,32 +74,32 @@ Most cost comes from rework, not from planning.
 
 | Task | Read |
 | --- | --- |
-| Find or name slop | [anti-patterns](references/anti-patterns.md) |
-| Audit a game | [audit](references/audit.md) |
 | Core loop, difficulty, levels | [gameplay design](references/gameplay-design.md), [genres](references/genres.md) |
-| Controls, impact, timing | [game feel](references/game-feel.md), [camera and motion](references/camera-and-motion.md) |
 | Art direction | [visual direction](references/visual-direction.md) |
-| 3D rendering | [materials](references/materials-and-textures.md), [lighting and shadows](references/lighting-and-shadows.md), [reflections](references/reflections.md), [post-processing](references/post-processing.md) |
-| Effects and weather | [particles and VFX](references/particles-and-vfx.md) |
-| Generated worlds | [procedural generation](references/procedural-generation.md) |
 | HUD, menus, onboarding | [UI and UX](references/ui-ux.md), [accessibility](references/accessibility.md) |
 | Names, dialogue, item text | [writing](references/writing.md) |
 | Sound | [audio](references/audio-design.md) |
-| Code structure, speed, testing | [architecture](references/architecture.md), [performance](references/performance.md), [testing](references/testing-and-validation.md) |
+| Code structure, testing | [architecture](references/architecture.md), [testing](references/testing-and-validation.md) |
 
 Read one engine guide, the one the project uses: [Three.js](engines/threejs.md), [Babylon.js](engines/babylonjs.md), [Phaser](engines/phaser.md), [Godot](engines/godot.md), [Unity](engines/unity.md), [Unreal](engines/unreal.md). For any other engine, map the ideas to its API; do not migrate.
 
 Before calling work done, run the matching gate: [gameplay](checklists/gameplay-quality.md), [visual](checklists/visual-quality.md), [performance](checklists/performance-budget.md), [release](checklists/release-readiness.md).
 
-## Scanner
+## Hand over to a sibling skill
 
-`scripts/slopscan.mjs`, in this skill's folder, finds tells that are visible in source: frame-rate-dependent motion, input read in the wrong loop, fake FPS counters, bloom on everything, stock fantasy text. It needs Node 18 or later and has no dependencies. It only reads files.
+These ship in the same plugin. Load one when the work reaches it; if it is not installed, carry on with the rules here.
 
-```bash
-node <skill-dir>/scripts/slopscan.mjs <game-dir>
-```
-
-Each hit is a lead, not a verdict: open the line and judge it. A clean scan says nothing about whether the game is fun. If Node is missing, skip it and say so.
+| When | Skill |
+| --- | --- |
+| Controls, impact, timing, camera follow | `game-feel` |
+| Anything that walks, flies, jumps or wears cloth | `character-motion` |
+| Turning "make it cooler" into exact terms | `visual-vocabulary` |
+| Light, weather, reflections, bloom, particles | `effect-stack` |
+| Terrain, streets, towns, large numbers of objects | `procedural-world` |
+| Drag, swipe, hold, pinch | `touch-interactions` |
+| Slow, stuttering or hot devices | `make-it-smooth` |
+| Finding slop, scanning source | `audit-game` |
+| A second opinion before calling it done | `fresh-eyes` |
 
 ## Rules that do not bend
 

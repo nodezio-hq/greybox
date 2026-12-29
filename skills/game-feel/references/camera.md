@@ -7,7 +7,7 @@ A camera communicates direction and preserves control. Choose view constraints f
 
 ## Starting points
 
-- Smooth with `1 - exp(-rate * dt)`, never a constant per-frame factor. See [game feel](game-feel.md).
+- Smooth with `1 - exp(-rate * dt)`, never a constant per-frame factor. See the formulas in [game feel](../SKILL.md).
 - Look-ahead: roughly 10 to 20% of screen width in the direction of travel, eased when direction flips.
 - FOV kick with speed: up to about 10 degrees, slower to return than to rise.
 - Shake: store one trauma value from 0 to 1, offset by trauma squared times smooth noise, and decay over time. This stops stacked events from adding up without limit. Prefer slight rotation in 2D and small positional shake in 3D.

@@ -24,7 +24,7 @@ Fix in this order: **play → feel → honesty → look → text → tech polish
 | F1 | **Floaty jump.** Symmetric arc, low gravity, long hang. | Higher gravity, stronger on the way down, variable height on release. |
 | F2 | **Ice or tank movement.** Constant velocity or endless sliding by accident. | Author acceleration, braking and turn rate separately. |
 | F3 | **Eaten inputs.** Jump pressed a frame early or late does nothing. | Buffer inputs; add coyote time. |
-| F4 | **Silent hits.** Health drops and nothing else happens. | Use the feedback ladder in [game feel](game-feel.md). |
+| F4 | **Silent hits.** Health drops and nothing else happens. | Use the feedback ladder in the `game-feel` skill. |
 | F5 | **Shake on everything.** | Reserve shake for a few events a minute; scale it by importance. |
 | F6 | **Frame-rate physics.** Runs faster at 144 Hz. | Time-based motion or fixed steps; exponential smoothing with delta time. |
 | F7 | **Linear tweens everywhere.** | Ease by meaning: fast out for responses, slow in for anticipation. |
@@ -55,8 +55,6 @@ Fix in this order: **play → feel → honesty → look → text → tech polish
 
 ## Text
 
-See [writing](writing.md).
-
 | ID | Tell | Fix |
 | --- | --- | --- |
 | T1 | **Stock names.** Elara, Lumina, Aetheria, "Shadow Realm", "Crystal of Power". | Names from this setting's language, trade or geography. |
@@ -73,5 +71,5 @@ See [writing](writing.md).
 | C3 | **Allocation in the hot loop.** | Reuse scratch objects; measure GC spikes. |
 | C4 | **God file.** Input, rules, rendering and UI tangled together. | Separate rules from presentation once a second system needs it, not before. |
 | C5 | **Speculative architecture.** Event bus, ECS and service locator for Pong. | Delete until each layer has two real users. |
-| C6 | **Idle benchmark.** FPS measured on the title screen. | Measure the busiest real scene; see [performance](performance.md). |
+| C6 | **Idle benchmark.** FPS measured on the title screen. | Measure the busiest real scene; see the `make-it-smooth` skill. |
 | C7 | **Keeps running when hidden**, or loses held keys on focus loss. | Pause and clear input on blur or visibility change. |

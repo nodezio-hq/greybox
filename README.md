@@ -1,59 +1,63 @@
-# game-no-slop
+# greybox
 
-A skill for Claude Code that keeps games from coming out as generic AI output: the capsule on a grid, the purple bloom, the floaty jump, "Embark on your journey through Aetheria".
+Twelve Claude Code skills for games, 3D scenes and other things people play with.
 
-It works for 2D and 3D, with guides for Three.js, Babylon.js, Phaser, Godot, Unity and Unreal. It pushes the agent to make decisions about the game before adding effects to it.
+[Website](https://greybox.nodezio.com) · [Bahasa Indonesia](README.id.md)
 
-## What it does
+In game development, a greybox is a level built from plain grey shapes, played and fixed before anyone makes it pretty. These skills make Claude work that way: get it playable, get it feeling right, then decorate with a reason. It is a cure for the usual AI result, which is purple bloom over a game with nothing to do.
 
-Every feature, asset and line of text has to pass three tests:
+## The skills
 
-- **Swap:** could this drop unchanged into an unrelated game? Then it is a default, not a decision.
-- **Mute:** is the core action still interesting with bloom, shake and music off?
-- **Proof:** has it been seen working in the running game? If not, the agent has to say so.
+| Skill | What it does | Try saying |
+| --- | --- | --- |
+| [build-game](skills/build-game/SKILL.md) | Plans and builds a playable game: one full loop first, looks later. Has guides for 17 genres and 6 engines. | "Make a small Phaser game about a night-shift tram driver." |
+| [game-feel](skills/game-feel/SKILL.md) | Tunes jumps, steering, hits, shake and camera, with starting values. | "The jump feels floaty. Fix it without adding effects." |
+| [character-motion](skills/character-motion/SKILL.md) | Gives walks, wings, tails and cloth real weight. | "My mascot walks like a robot." |
+| [touch-interactions](skills/touch-interactions/SKILL.md) | Builds swipe, hold, drag and pinch that work with a finger. | "Dragging cards fights with scrolling." |
+| [visual-vocabulary](skills/visual-vocabulary/SKILL.md) | Turns "make it cooler" into exact terms for light, camera, style and material. | "Make this scene more cinematic." |
+| [effect-stack](skills/effect-stack/SKILL.md) | Adds effects one at a time, in order, each with a switch and a reason. | "Add rain and wet asphalt to my street." |
+| [build-3d-scene](skills/build-3d-scene/SKILL.md) | Builds cutaways, miniatures and product viewers from an idea or a photo. | "Show how a lever rice cooker works, cut in half." |
+| [procedural-world](skills/procedural-world/SKILL.md) | Generates towns, forests and levels that look placed by someone. | "Generate a street of shophouses, all different." |
+| [name-that-effect](skills/name-that-effect/SKILL.md) | Names the techniques in a screenshot and marks what is a guess. | "How was this shot made? Do it in my scene." |
+| [make-it-smooth](skills/make-it-smooth/SKILL.md) | Finds the bottleneck and speeds things up without changing the look. | "It stutters on my phone." |
+| [audit-game](skills/audit-game/SKILL.md) | Reviews a game with evidence. Has a catalog of 40 slop tells and a code scanner. | "Does this game look AI-made?" |
+| [fresh-eyes](skills/fresh-eyes/SKILL.md) | Gets a cold second opinion, then checks each note before fixing. | "Review this like someone seeing it for the first time." |
 
-Neon, cubes and purple are allowed. They just need a reason.
-
-| Included | |
-| --- | --- |
-| [Slop catalog](skills/game-no-slop/references/anti-patterns.md) | 40 tells with fixes: play, feel, honesty, look, text, tech |
-| [Starting values](skills/game-no-slop/references/game-feel.md) | Coyote time, jump buffer, hitstop, shake and more, with what too low and too high feel like |
-| [Genres](skills/game-no-slop/references/genres.md) | What 17 genres must get right first |
-| [Audit format](skills/game-no-slop/references/audit.md) | At most seven findings, with evidence and what to keep |
-| [Engine guides](skills/game-no-slop/engines/) | The mistakes specific to each engine |
-| [Scanner](skills/game-no-slop/scripts/slopscan.mjs) | Finds tells in source code |
+Each skill loads by itself when the work calls for it. They also work alone, so you can copy only the ones you want.
 
 ## Install
 
-As a plugin, inside Claude Code:
+Inside Claude Code:
 
 ```text
-/plugin marketplace add nodezio-hq/game-no-slop
-/plugin install game-no-slop@game-no-slop
+/plugin marketplace add nodezio-hq/greybox
+/plugin install greybox@greybox
 ```
 
-From a local clone, use the path to the clone in the first command instead.
-
-Or copy only the skill folder:
+Or copy folders from a clone:
 
 ```bash
-cp -r skills/game-no-slop ~/.claude/skills/
+cp -r skills/game-feel ~/.claude/skills/
 ```
 
-## Use
+## Three tests they share
 
-The skill loads by itself when you work on a game. You can also ask directly:
+- **Swap:** could this drop unchanged into an unrelated project? Then it is a default, not a decision.
+- **Mute:** is it still interesting with the effects off?
+- **Proof:** has it been seen working? If not, Claude has to say so.
 
-- "Audit this game. Does it look AI-made?"
-- "The jump feels floaty, fix it without adding effects."
-- "Make a small Phaser game about a night-shift tram driver."
+Neon, cubes and purple are allowed. They just need a reason.
+
+## Token cost
+
+Claude always sees the twelve short descriptions, roughly 800 tokens together. A skill's instructions load only when used, usually 400 to 2,000 tokens, and its reference files only when needed. These are estimates at four characters per token.
 
 ## Scanner
 
-It needs Node 18 or later, has no dependencies, and only reads files.
+`audit-game` includes a source scanner. It needs Node 18 or later, has no dependencies, and only reads files.
 
 ```bash
-node skills/game-no-slop/scripts/slopscan.mjs path/to/game
+node skills/audit-game/scripts/slopscan.mjs path/to/game
 ```
 
 ```text
@@ -64,12 +68,19 @@ HIGH   frame-step [F6]  game.js:13
 
 `--json` prints JSON, `--fail-on high` returns exit code 1 for CI, and `--rules` lists every rule. Silence a line with `// slop-ignore: frame-step reason`.
 
-It matches patterns; it does not understand the game. Expect some false positives, and do not read a clean scan as a good game. JavaScript and TypeScript have the most rules, Unity C# and GDScript have fewer, and Unreal C++ has only a handful. Blueprints, scenes and shaders are not scanned.
+It matches patterns; it does not understand the game. Expect some false positives, and do not read a clean scan as a good game. JavaScript and TypeScript have the most rules, Unity C# and GDScript fewer, and Unreal C++ only a handful.
+
+## Limits
+
+The scanner and the packaging are tested. The skills' effect on finished games has not been measured yet.
 
 ## Development
 
 ```bash
 node --test tests/slopscan.test.mjs tests/skill.test.mjs
+sh deploy/deploy.sh    # publishes site/ to the server
 ```
 
-The tests cover the scanner, links between guides, and whether each scanner rule points at a real catalog entry. Changes are in the [changelog](CHANGELOG.md).
+## Credits
+
+Several topics here, such as naming light and camera techniques, layering effects one by one and reviewing in a new chat, were inspired by the prompt collection at [mrcreate.studio](https://mrcreate.studio/perintah/). The text in this repository is our own. For web interfaces rather than games and 3D, see [slopvax](https://github.com/nodezio-hq/slopvax).

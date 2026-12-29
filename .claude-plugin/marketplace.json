@@ -1,11 +1,13 @@
 {
-  "name": "game-no-slop",
-  "owner": { "name": "Lexy Erresta" },
+  "name": "greybox",
+  "owner": {
+    "name": "Lexy Erresta"
+  },
   "plugins": [
     {
-      "name": "game-no-slop",
+      "name": "greybox",
       "source": "./",
-      "description": "Stops games from looking, playing and reading like generic AI output."
+      "description": "Twelve skills for building games, 3D scenes and interactive things that feel right before they look good."
     }
   ]
 }

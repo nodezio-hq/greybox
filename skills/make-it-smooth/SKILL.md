@@ -1,4 +1,31 @@
-# Performance and adaptive quality
+---
+name: make-it-smooth
+description: Speeds up a slow or stuttering game or 3D page without changing how it looks or plays, by measuring first, finding the bottleneck and proving the gain. Use for "it lags", "patah-patah", low FPS, hot phones, long loads or growing memory.
+---
+# Make it smooth
+
+**The look is locked.** Before touching anything, save screenshots from three fixed camera positions. After each change, compare. If a change is visible at normal distance, revert it or ask. Game speed, rules and hitboxes never change.
+
+## Order
+
+1. Show frame time, draw calls and triangle count on screen, behind a debug flag.
+2. Measure the busiest scene, on the slowest device available.
+3. Find the bottleneck with the table below.
+4. Apply one remedy, measure, compare the picture, then go to the next.
+5. Report before and after. Remove or hide the debug display.
+
+## Remedies that usually keep the picture
+
+| Remedy | What it does | Watch for |
+| --- | --- | --- |
+| Frustum culling by chunk | Skips what the camera cannot see | One giant mesh cannot be culled |
+| Level of detail | Simpler shapes far away | Popping; add distance hysteresis |
+| Instancing | One draw call for many copies | Split by area so culling still works |
+| Object pooling | Reuses bullets, cars, particles | Reset every field on reuse |
+| Baked light | Precomputes shadows of still things | Moving things still need a shadow |
+| Pixel ratio cap | Fewer pixels on dense screens | Text and thin lines soften first |
+
+## Background
 Choose target device, renderer, viewport/resolution and frame budget first (60 FPS ≈16.7 ms; 30 FPS ≈33.3 ms). Use representative play, not an idle menu. Record baseline and after-change using comparable scene, camera, device, duration, warm-up and graphics tier.
 - Observe frame-time distribution (median plus p95 or equivalent), spikes, CPU/GPU time when available, draw calls, object/particle counts and memory. Diagnose the bottleneck: simulation/allocations versus fill rate/shadows/post effects versus streaming.
 - Use batching/instancing, chunk culling and LOD when draw count/scene work is the problem. Reuse frequently allocated objects; tune texture sizes, render targets, shadow casters and transparent overdraw for bandwidth/fill. Avoid blindly adding abstraction.

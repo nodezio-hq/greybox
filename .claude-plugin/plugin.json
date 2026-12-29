@@ -1,7 +1,18 @@
 {
-  "name": "game-no-slop",
-  "version": "2.2.0",
-  "description": "Stops games from looking, playing and reading like generic AI output.",
-  "author": { "name": "Lexy Erresta" },
-  "keywords": ["game-development", "game-design", "anti-slop", "game-feel"]
+  "name": "greybox",
+  "version": "3.0.0",
+  "description": "Twelve skills for building games, 3D scenes and interactive things that feel right before they look good.",
+  "author": {
+    "name": "Lexy Erresta"
+  },
+  "keywords": [
+    "game-development",
+    "game-feel",
+    "threejs",
+    "3d",
+    "animation",
+    "anti-slop"
+  ],
+  "homepage": "https://greybox.nodezio.com",
+  "repository": "https://github.com/nodezio-hq/greybox"
 }
