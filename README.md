@@ -84,3 +84,7 @@ sh deploy/deploy.sh    # publishes site/ to the server
 ## Credits
 
 Several topics here, such as naming light and camera techniques, layering effects one by one and reviewing in a new chat, were inspired by the prompt collection at [mrcreate.studio](https://mrcreate.studio/perintah/). The text in this repository is our own. For web interfaces rather than games and 3D, see [slopvax](https://github.com/nodezio-hq/slopvax).
+
+## License
+
+[MIT](LICENSE)

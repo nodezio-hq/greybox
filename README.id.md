@@ -45,3 +45,7 @@ Skill-nya ditulis dalam bahasa Inggris, tapi kamu bisa minta apa pun ke Claude d
 ## Batasan
 
 Yang sudah dites baru pemindai kode dan pemasangannya. Pengaruhnya ke hasil game jadi belum diukur.
+
+## Lisensi
+
+[MIT](LICENSE)

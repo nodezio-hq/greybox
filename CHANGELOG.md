@@ -6,7 +6,7 @@
 - New: `character-motion`, `visual-vocabulary`, `effect-stack`, `build-3d-scene`, `name-that-effect`, `touch-interactions`, `fresh-eyes`.
 - Split out of the old skill: `build-game`, `game-feel`, `procedural-world`, `make-it-smooth`, `audit-game`.
 - `make-it-smooth` now locks the look and compares screenshots after each change.
-- Added an Indonesian README and a website.
+- Added an Indonesian README, a website and the MIT license.
 
 ## 2.2.0
 
