@@ -28,7 +28,7 @@ Neon, cubes and purple are allowed. They just need a reason.
 As a plugin, inside Claude Code:
 
 ```text
-/plugin marketplace add lexyerresta/game-anti-slop
+/plugin marketplace add nodezio-hq/game-anti-slop
 /plugin install game-anti-slop@game-anti-slop
 ```
 
