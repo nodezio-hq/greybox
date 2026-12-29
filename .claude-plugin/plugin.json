@@ -1,0 +1,7 @@
+{
+  "name": "game-anti-slop",
+  "version": "2.0.0",
+  "description": "Stops games from looking, playing and reading like generic AI output.",
+  "author": { "name": "Lexy Erresta" },
+  "keywords": ["game-development", "game-design", "anti-slop", "game-feel"]
+}

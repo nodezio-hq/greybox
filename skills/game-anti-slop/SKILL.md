@@ -1,41 +1,100 @@
 ---
 name: game-anti-slop
-description: Build, audit, polish, and optimize playable games across genres and engines. Use when designing or implementing gameplay, game feel, world generation, cohesive art, rendering, UI, audio, accessibility, or measured performance in 2D or 3D games.
+description: Stops games from looking, playing and reading like generic AI output. Use when building, designing, auditing, polishing or optimizing a playable game in 2D or 3D with any engine (Three.js, Babylon.js, Phaser, Godot, Unity, Unreal, plain canvas), including gameplay, game feel, levels, art direction, rendering, HUD, audio, game text, accessibility and performance. Also use when a game "feels floaty", "looks AI-made", "looks like a tech demo", "is boring", "has no juice" or "runs slow".
 ---
 # Game Anti-Slop
 
-Ship an intentionally designed playable experience, not a generic technical demo. Quality is the fit between mechanics, art direction, controls, platform, and performance. A well-made pixel platformer can be better than a photorealistic prototype.
+Game slop is what comes out when nobody made a decision: a capsule on a grid, purple bloom, a score that goes up, "Embark on your journey". It runs, and nobody plays it twice.
+
+The cure is decisions, not effects. A tight pixel platformer beats a photorealistic prototype. Quality is the fit between mechanics, art direction, controls, platform and performance.
+
+## The three tests
+
+Apply these to every feature, asset and line of text before keeping it.
+
+1. **Swap test.** Could this drop unchanged into an unrelated game? Then it is a default, not a decision. Tie it to this game or cut it.
+2. **Mute test.** Turn off bloom, particles, shake and music. If the core action stops being interesting, fix the action first.
+3. **Proof test.** Have you seen it work in the running game? If not, say "not verified". Code that exists is not a feature that works.
+
+A default chosen on purpose is fine. Minimal cubes, neon and purple are all legitimate when the game's idea calls for them. The catalog flags reflexes, not styles.
 
 ## Route the request
 
-- **New game:** inspect the project first; select the engine only if none exists. Establish player verbs, target audience/device, camera, art direction, and smallest playable loop. Build a vertical slice before expanding.
-- **Existing game:** reproduce actual play and preserve established mechanics, assets, save schema and controls. Audit the specific problem; change only what helps it. Record baseline and compare before/after.
-- **Visual polish:** preserve simulation and game rules. Inspect a representative scene in play, establish a target look, choose techniques with visible benefit, validate on relevant quality tiers.
-- **Optimization:** measure a baseline before changing anything. Identify CPU/GPU bottleneck before choosing remedies; verify gameplay remains equivalent.
-- **Design-only request:** provide design decisions or review findings; do not silently start implementation.
+- **New game:** inspect the project first; pick an engine only if none exists. Follow the gates below and build one vertical slice before expanding.
+- **Existing game:** reproduce actual play. Preserve mechanics, assets, save schema and controls. Change only what the request needs, and compare before and after.
+- **Audit ("does this look AI-made?", "review my game"):** follow [audit](references/audit.md). Report findings; do not edit unless asked.
+- **Feels bad:** start with [game feel](references/game-feel.md), and measure input-to-response before adding any effect.
+- **Visual polish:** leave simulation and rules alone. Judge a representative scene in play, at the real camera distance.
+- **Optimization:** measure first, name the bottleneck (CPU, GPU, memory, streaming), then choose the remedy.
+- **Design only:** deliver decisions or findings; do not start implementing.
 
 ## Work in gates
 
-1. **Define:** write a concise experience contract: goal, repeated action, meaningful decision, challenge/reward, success/failure, one sentence art direction, platform, input and target frame time.
-2. **Make playable:** implement one complete gameplay loop, including relevant state transitions, feedback and restart. Use temporary assets only deliberately while tuning.
-3. **Make distinctive:** choose two or three motifs tied to the game fantasy; establish silhouette, palette, scale, hierarchy and motion language. Do not substitute bloom, gradients, or procedural clutter for design.
-4. **Make responsive:** tune timing and control by playing. Add effects only when they communicate events or support the world. Test pause/resume, resize, device controls and settings as applicable.
-5. **Make sustainable:** measure representative scenes. Scale visual quality without changing collisions, game rules, accessibility, or difficulty. Avoid speculative optimization.
-6. **Verify:** run existing build, static checks, tests and playable scenario(s). Inspect gameplay screenshots or runtime when available. Record action, expected result, actual result, and limitations. Fix important regressions first.
+Do not start a gate while the one before it is failing.
 
-For implementation requests, work through phases autonomously within the requested scope; pause for genuine blockers or required authorization. Prefer small reversible increments and preserve unrelated work. For long projects append a concise PROGRESS.md with baseline, completed changes, test evidence, blockers and next step. Do not fabricate passing tests, FPS, assets, or playable features.
+1. **Define.** Write the experience contract (below). If a line could describe a hundred other games, rewrite it.
+2. **Make playable.** One full loop with ugly shapes: start, act, succeed or fail, restart. No menus, bloom or lore yet.
+3. **Make it feel right.** Tune the core verb until it is satisfying with effects off. This is where most of the time should go.
+4. **Make distinctive.** Two or three motifs from the fantasy; then silhouette, palette, scale, motion and sound that follow from them.
+5. **Make sustainable.** Measure the worst representative scene. Scale visuals only; never collisions, rules, difficulty or accessibility.
+6. **Verify.** Run the build, tests and [scanner](#scanner). Play the loop. Look at screenshots. Report action, expected, actual and what stayed untested.
 
-## Read only relevant references
+### Experience contract
 
-- Core loop and pacing: [gameplay design](references/gameplay-design.md); input, timing and feedback: [game feel](references/game-feel.md).
-- Mood, composition, texture and stylization: [visual direction](references/visual-direction.md); world generation: [procedural generation](references/procedural-generation.md).
-- 3D rendering: [materials](references/materials-and-textures.md), [lighting/shadows](references/lighting-and-shadows.md), [reflections](references/reflections.md). Grading, bloom and tone mapping: [post-processing](references/post-processing.md).
-- Motion, weather, impact and effects: [particles/VFX](references/particles-and-vfx.md), [camera/motion](references/camera-and-motion.md).
-- Sound and HUD: [audio](references/audio-design.md), [UI/UX](references/ui-ux.md).
-- Execution and repair: [architecture](references/architecture.md), [performance](references/performance.md), [testing](references/testing-and-validation.md), [anti-patterns](references/anti-patterns.md).
-- Read one matching engine guide: [Three.js](engines/threejs.md), [Babylon.js](engines/babylonjs.md), [Godot](engines/godot.md), [Unity](engines/unity.md), [Unreal](engines/unreal.md), [Phaser](engines/phaser.md). Other engines are valid; map concepts to installed APIs instead of migrating.
-- Final gates: [gameplay](checklists/gameplay-quality.md), [visual](checklists/visual-quality.md), [performance](checklists/performance-budget.md), [release](checklists/release-readiness.md). Use the subset relevant to the task.
+```text
+Fantasy:      who the player is, in a concrete situation
+Core verb:    the one action repeated hundreds of times
+Decision:     the choice that verb forces, and what each option costs
+Pressure:     what makes waiting or repeating the same choice wrong
+Fail/recover: how a run goes wrong, and how fast the player is back in
+Look:         one sentence naming a specific reference, place, material or era
+Not doing:    three obvious things this game deliberately leaves out
+Target:       device, input, frame time
+```
 
-## Non-negotiable quality
+Weak: "Explore a mysterious world and defeat enemies in a stylized low-poly look."
+Strong: "Night-shift tram driver. Verb: brake. Early braking is safe but loses the timetable; late braking throws standing passengers. Look: wet sodium-lit concrete, 1980s Eastern European signage. No combat, no upgrades, no open world."
 
-Never claim an effect or feature works merely because code exists. No fake settings, unlabeled placeholders presented as finished work, fabricated benchmarks, unbounded spawning or needless dependencies. Gameplay-first does not mean ignoring accessibility: preserve readability, input options and reduce intense motion/flashing on request. Use assets you have rights to use; never require copying another game's distinctive assets or music. Match each technique to the intended style, not to a mandatory effects checklist.
+If the user gave little direction, propose one contract with your reasoning and continue. Do not send a questionnaire.
+
+## Read only what the task needs
+
+| Task | Read |
+| --- | --- |
+| Find or name slop | [anti-patterns](references/anti-patterns.md) |
+| Audit a game | [audit](references/audit.md) |
+| Core loop, difficulty, levels | [gameplay design](references/gameplay-design.md), [genres](references/genres.md) |
+| Controls, impact, timing | [game feel](references/game-feel.md), [camera and motion](references/camera-and-motion.md) |
+| Art direction | [visual direction](references/visual-direction.md) |
+| 3D rendering | [materials](references/materials-and-textures.md), [lighting and shadows](references/lighting-and-shadows.md), [reflections](references/reflections.md), [post-processing](references/post-processing.md) |
+| Effects and weather | [particles and VFX](references/particles-and-vfx.md) |
+| Generated worlds | [procedural generation](references/procedural-generation.md) |
+| HUD, menus, onboarding | [UI and UX](references/ui-ux.md), [accessibility](references/accessibility.md) |
+| Names, dialogue, item text | [writing](references/writing.md) |
+| Sound | [audio](references/audio-design.md) |
+| Code structure, speed, testing | [architecture](references/architecture.md), [performance](references/performance.md), [testing](references/testing-and-validation.md) |
+
+Read one engine guide, the one the project uses: [Three.js](engines/threejs.md), [Babylon.js](engines/babylonjs.md), [Phaser](engines/phaser.md), [Godot](engines/godot.md), [Unity](engines/unity.md), [Unreal](engines/unreal.md). For any other engine, map the ideas to its API; do not migrate.
+
+Before calling work done, run the matching gate: [gameplay](checklists/gameplay-quality.md), [visual](checklists/visual-quality.md), [performance](checklists/performance-budget.md), [release](checklists/release-readiness.md).
+
+## Scanner
+
+`scripts/slopscan.mjs`, in this skill's folder, finds tells that are visible in source: frame-rate-dependent motion, input read in the wrong loop, fake FPS counters, bloom on everything, stock fantasy text. It needs Node 18 or later and has no dependencies. It only reads files.
+
+```bash
+node <skill-dir>/scripts/slopscan.mjs <game-dir>
+```
+
+Each hit is a lead, not a verdict: open the line and judge it. A clean scan says nothing about whether the game is fun. If Node is missing, skip it and say so.
+
+## Rules that do not bend
+
+- Never invent FPS numbers, test results, playtests, assets or features. Write "not measured" or "not verified".
+- No control, setting or progress bar that does nothing. Wire it up or remove it.
+- Label placeholders as placeholders, in the game's notes and in your report.
+- Every spawner has a cap, and everything spawned has a way to leave.
+- Ship reduced shake and flash options with the effect itself, not later on request.
+- Use only assets and audio the project has rights to. Do not copy another game's characters, music or distinctive art.
+- Stay in scope. Ask before engine migrations, new dependencies, save-format changes or deploys.
+- On long projects keep a short PROGRESS.md: baseline, done, evidence, blocked, next.

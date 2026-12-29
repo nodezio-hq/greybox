@@ -1,0 +1,11 @@
+{
+  "name": "game-anti-slop",
+  "owner": { "name": "Lexy Erresta" },
+  "plugins": [
+    {
+      "name": "game-anti-slop",
+      "source": "./",
+      "description": "Stops games from looking, playing and reading like generic AI output."
+    }
+  ]
+}

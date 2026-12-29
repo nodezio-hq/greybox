@@ -1,2 +1,22 @@
 # Babylon.js
-Choose the renderer/capabilities already used by the project. Use shared meshes, instances or thin instances where suited, with appropriate bounds and picking/collision ownership. Reuse materials; inspect scene and engine instrumentation to separate GPU and CPU cost. Use hardware scaling, shadow range and supported rendering pipeline controls for quality tiers. Release scene resources/observers on restart. Test touch, resize, quality toggles and target-browser compatibility; confirm APIs against installed version.
+
+Confirm the installed version and whether the project uses the WebGL or WebGPU engine.
+
+## Common failures
+
+- **Motion tied to frames.** `engine.getDeltaTime()` returns milliseconds. Divide by 1000, or multiply per-frame values by `scene.getAnimationRatio()`.
+- **Too many draw calls.** Use `createInstance` for objects needing their own picking or collision, and thin instances for scenery. Thin instances are culled as one object, so split by area.
+- **Static world recalculated each frame.** Call `freezeWorldMatrix()` on static meshes and `freeze()` on unchanging materials.
+- **Observers pile up.** Keep the value returned by `onBeforeRenderObservable.add` and remove it, or dispose the scene.
+- **Picking on every pointer move.** Set `scene.skipPointerMovePicking = true` when hover is not needed.
+- **Default pipeline untouched.** Enable effects in `DefaultRenderingPipeline` one at a time, each with a reason.
+
+## Measure
+
+`SceneInstrumentation` for CPU phases and draw calls, `EngineInstrumentation` with `captureGPUFrameTime` where supported, and the Inspector. Scale quality with `engine.setHardwareScalingLevel` (larger is cheaper) and shadow map size.
+
+## Tells
+
+`createDefaultCameraOrLight`, the default blue-grey clear color, an ArcRotateCamera used as a game camera with no limits.
+
+Test: resize, touch, quality toggles, scene dispose and re-create, and the browsers you claim to support.
