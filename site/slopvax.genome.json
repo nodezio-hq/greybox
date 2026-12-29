@@ -1,0 +1,34 @@
+{
+  "$schema_version": 1,
+  "product": "greybox, twelve Claude Code skills for games and 3D",
+  "organ": "landing",
+  "host": ["layperson", "frontend-dev"],
+  "anchor": "Architect's massing model: cut greyboard, scored lines, no color yet",
+  "tension": "Indonesian painted truck panels: flat enamel, loud shaded lettering, borders",
+  "thesis": "It should feel like someone is painting a cardboard town while you run across it.",
+  "genes": {
+    "pigment": "greyboard greys, sign ink, and four enamels: red, yellow, blue, green",
+    "structure": "roofs in a row; each wall is a bordered sign panel with one name on it",
+    "behaviour": "paint spreads outward from where you land (500ms), then stays; nothing floats",
+    "voice": "a sign painter talking: short, concrete, a bit cheeky",
+    "material": "matte board and flat enamel, so no gradient, blur, glow or rounded corner"
+  },
+  "traits": { "volume": 2, "hand": 1, "density": 0, "kinesis": 2, "edge": 2, "mood": 1 },
+  "mark": "Each skill is a roof: land on it and it gets painted, and what the skill teaches starts happening in the game.",
+  "tokens": {
+    "palette": {
+      "ink": "#1b1b1d",
+      "paper": "#c9cac5",
+      "support": ["#a7a8a3", "#5b5d5b", "#fbfaf4", "#8ccbe3", "#a3d6e9", "#1d6fa5", "#1f7a4d", "#f6b619", "#9a5b3a"],
+      "accent": "#c92a1e"
+    },
+    "fonts": ["Bungee", "Barlow"],
+    "scale_ratio": 1.333,
+    "space_base": 4,
+    "rhythm_ratio": 4,
+    "radius": [0],
+    "elevation": "none, flat board and flat paint",
+    "motion": { "press": "80ms", "paint": "500ms", "easing": "ease-out" }
+  },
+  "mutations": []
+}

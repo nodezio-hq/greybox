@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>greybox: twelve Claude Code skills for games and 3D</title>
-<meta name="description" content="Claude Code skills that get a game or 3D scene playable first, feeling right second, and decorated last. Play the same level with each skill switched on.">
-<meta property="og:title" content="greybox">
-<meta property="og:description" content="Make it fun while it’s still grey. Twelve Claude Code skills for games and 3D.">
+<title>greybox: twelve game skills for Claude Code</title>
+<meta name="description" content="Twelve Claude Code skills for games and 3D. Run across twelve cardboard roofs: each one you land on gets painted and switches on what that skill teaches.">
+<meta property="og:title" content="greybox: twelve game skills for Claude Code">
+<meta property="og:description" content="Playable first, painted last. Run across the roofs to see what each skill does.">
 <meta property="og:url" content="https://greybox.nodezio.com/">
 <link rel="canonical" href="https://greybox.nodezio.com/">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
@@ -20,14 +20,13 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;600;700&family=Bungee&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header>
   <a class="name" href="/">greybox</a>
   <nav>
-    <a href="#skills"><span lang="en">Skills</span><span lang="id">Skill</span></a>
     <a href="#install"><span lang="en">Install</span><span lang="id">Pasang</span></a>
     <a href="https://github.com/nodezio-hq/greybox">GitHub</a>
     <button type="button" id="lang"><span lang="en">Bahasa Indonesia</span><span lang="id">English</span></button>
@@ -35,172 +34,162 @@
 </header>
 <main>
   <section class="intro">
-    <h1><span lang="en">Make it fun while it’s still grey.</span><span lang="id">Bikin seru selagi masih abu-abu.</span></h1>
-    <p lang="en">Twelve Claude Code skills for games, 3D scenes and other things people play with. They get it playable, then feeling right, and only then pretty.</p><p lang="id">Dua belas skill Claude Code untuk game, adegan 3D, dan benda interaktif lain. Urutannya: bisa dimainkan, enak di tangan, baru cantik.</p>
+    <h1><span lang="en">Game skills for Claude</span><span lang="id">Skill game untuk Claude</span></h1>
+    <div>
+      <p lang="en">Playable first, painted last. There are twelve skills and twelve roofs. Land on one and what it teaches starts happening.</p><p lang="id">Bisa dimainkan dulu, dicat belakangan. Ada dua belas skill dan dua belas atap. Mendarat di satu atap, yang diajarkannya langsung terjadi.</p>
+      <button type="button" class="go" id="play"><span lang="en">Run the roofs</span><span lang="id">Lari di atap</span></button>
+    </div>
   </section>
 
-  <section id="demo" aria-label="Demo">
+  <section id="play-area" aria-label="Playable level">
     <div class="stage">
-      <canvas id="stage" tabindex="0" role="img" aria-label="A small platform game: carry a bowl of soup across the roofs"></canvas>
-      <dl class="hud"><div><dt><span lang="en">Soup</span><span lang="id">Kuah</span></dt><dd id="soup">100%</dd></div><div><dt><span lang="en">Seconds</span><span lang="id">Detik</span></dt><dd id="time">0.0</dd></div></dl>
-      <div class="msg" id="msg" role="status">
-        <strong id="msg-title">Carry the soup across the roofs.</strong>
-        <span id="msg-text">Big drops spill it. Waiting lets it go cold.</span>
-        <button type="button" id="play">Play</button>
-      </div>
+      <canvas id="stage" tabindex="0" role="img" aria-label="A platform level with twelve roofs, one for each skill. The same information is written out below."></canvas>
+      <p class="meter"><span id="soup"></span><span id="shapes"></span></p>
+      <div class="board" id="board" role="status" hidden><p id="board-text"></p><button type="button" class="go" id="board-go"></button></div>
     </div>
     <div class="touch">
       <button type="button" data-touch="left"><span lang="en">Left</span><span lang="id">Kiri</span></button>
       <button type="button" data-touch="right"><span lang="en">Right</span><span lang="id">Kanan</span></button>
       <button type="button" data-touch="jump"><span lang="en">Jump</span><span lang="id">Lompat</span></button>
     </div>
-    <fieldset>
-      <legend><span lang="en">Switch on a skill. The level, the goal and the jump height stay the same.</span><span lang="id">Nyalakan skill-nya. Level, tujuan, dan tinggi lompatannya tetap sama.</span></legend>
-      <label><input type="checkbox" data-layer="feel"><span><code>game-feel</code><span lang="en">Short hops, faster falls, forgiving timing</span><span lang="id">Lompat pendek, turun cepat, waktunya lebih longgar</span></span></label>
-      <label><input type="checkbox" data-layer="motion"><span><code>character-motion</code><span lang="en">Legs, lean and a bowl that lags</span><span lang="id">Kaki, badan condong, mangkuk yang telat ikut</span></span></label>
-      <label><input type="checkbox" data-layer="look"><span><code>visual-vocabulary</code><span lang="en">Early sun behind brick shophouses</span><span lang="id">Matahari pagi di belakang ruko bata</span></span></label>
-      <label><input type="checkbox" data-layer="effects"><span><code>effect-stack</code><span lang="en">Steam, dust, spills and a landing shake</span><span lang="id">Uap, debu, tumpahan, dan getaran saat mendarat</span></span></label>
-    </fieldset>
-    <p class="keys"><span lang="en">Arrow keys or A and D to run, Space to jump, Esc to pause. Try it once with everything off, then again with <code>game-feel</code> on: a light tap becomes a small hop that spills nothing.</span><span lang="id">Tombol panah atau A dan D untuk lari, Spasi untuk lompat, Esc untuk jeda. Coba sekali dengan semua mati, lalu nyalakan <code>game-feel</code>: pencet sebentar jadi lompatan kecil yang nggak bikin tumpah.</span></p>
-  </section>
-
-  <section id="skills">
-    <h2><span lang="en">Twelve skills, in the order you need them</span><span lang="id">Dua belas skill, sesuai urutan kebutuhannya</span></h2>
-    <p lang="en">Claude picks the right one by itself. Open any of them to see why it exists and a rule from inside it.</p><p lang="id">Claude memilih sendiri yang cocok. Buka salah satu untuk lihat alasannya dan satu aturan dari dalamnya.</p>
-    <div class="layer l1">
-      <div class="head"><h3><span lang="en">Playable</span><span lang="id">Bisa dimainkan</span></h3><p lang="en">Something to do, and a reason to hesitate.</p><p lang="id">Ada yang dilakukan, dan ada alasan buat mikir dulu.</p></div>
-      <div class="list">
-        <details>
-          <summary><code>build-game</code> <span lang="en">Plans and builds a playable game: one full loop first, looks later. Has guides for 17 genres and 6 engines.</span><span lang="id">Merancang dan membuat game yang bisa dimainkan: satu putaran utuh dulu, tampilan belakangan. Ada panduan 17 genre dan 6 engine.</span></summary>
-          <div class="more">
-            <p lang="en">A model asked for a game adds features until it looks finished. This one writes down the player’s one repeated action and the reason not to take it, then builds only that.</p><p lang="id">Kalau diminta bikin game, AI cenderung nambah fitur sampai kelihatan jadi. Skill ini menulis dulu satu aksi yang terus diulang pemain dan alasan untuk tidak melakukannya, lalu cuma membangun itu.</p>
-            <p class="rule"><span lang="en">No menus, bloom or story until one full loop can be played, lost and restarted.</span><span lang="id">Belum ada menu, efek, atau cerita sebelum satu putaran bisa dimainkan, kalah, dan diulang.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;Make a small Phaser game about a night-shift tram driver.&rdquo;</span><span lang="id">&ldquo;Bikin game Phaser kecil tentang masinis trem sif malam.&rdquo;</span></p>
-          </div>
-        </details>
-        <details>
-          <summary><code>procedural-world</code> <span lang="en">Generates towns, forests and levels that look placed by someone.</span><span lang="id">Membuat kota, hutan, dan level otomatis yang kelihatan ditata orang.</span></summary>
-          <div class="more">
-            <p lang="en">Random placement looks random. Places people remember have landmarks, clusters, gaps and wear that follows use.</p><p lang="id">Penempatan acak kelihatan acak. Tempat yang diingat orang punya penanda, kelompok, celah, dan bekas pakai yang masuk akal.</p>
-            <p class="rule"><span lang="en">Place landmarks first, then the paths between them, then clusters, then scatter.</span><span lang="id">Taruh penanda dulu, lalu jalan di antaranya, lalu kelompok, baru sebaran.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;Generate a street of shophouses, all different.&rdquo;</span><span lang="id">&ldquo;Bikin deretan ruko yang beda-beda.&rdquo;</span></p>
-          </div>
-        </details>
+    <div class="now">
+      <h2 id="now-name"><span lang="en">Still grey</span><span lang="id">Masih abu-abu</span></h2>
+      <div aria-live="polite">
+        <p id="now-here"><span lang="en">No goal, no color, and a jump that floats. Most first drafts look like this.</span><span lang="id">Belum ada tujuan, belum ada warna, dan lompatannya melayang. Draf pertama biasanya begini.</span></p>
+        <p id="now-what"><span lang="en">Arrow keys or A and D to run, Space to jump, Esc to pause.</span><span lang="id">Tombol panah atau A dan D untuk lari, Spasi untuk lompat, Esc untuk jeda.</span></p>
       </div>
-    </div>
-    <div class="layer l2">
-      <div class="head"><h3><span lang="en">Feel</span><span lang="id">Enak di tangan</span></h3><p lang="en">Where most of the time should go.</p><p lang="id">Di sinilah waktu paling banyak dihabiskan.</p></div>
-      <div class="list">
-        <details>
-          <summary><code>game-feel</code> <span lang="en">Tunes jumps, steering, hits, shake and camera, with starting values.</span><span lang="id">Menyetel lompatan, setir, pukulan, getaran, dan kamera, lengkap dengan angka awalnya.</span></summary>
-          <div class="more">
-            <p lang="en">Most first drafts use the same gravity up and down and ignore a jump pressed slightly early. Switch it on in the game above to feel the difference.</p><p lang="id">Draf pertama biasanya memakai gravitasi yang sama saat naik dan turun, dan mengabaikan lompatan yang dipencet kecepetan. Nyalakan di game di atas buat merasakan bedanya.</p>
-            <p class="rule"><span lang="en">Coyote time 80 to 120 ms. Jump buffer 100 to 150 ms. Fall 1.5 to 2.5 times faster than you rise.</span><span lang="id">Coyote time 80-120 ms. Jump buffer 100-150 ms. Turun 1,5-2,5 kali lebih cepat daripada naik.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;The jump feels floaty. Fix it without adding effects.&rdquo;</span><span lang="id">&ldquo;Lompatannya melayang. Benerin tanpa nambah efek.&rdquo;</span></p>
-          </div>
-        </details>
-        <details>
-          <summary><code>character-motion</code> <span lang="en">Gives walks, wings, tails and cloth real weight.</span><span lang="id">Bikin langkah, sayap, ekor, dan kain terasa punya berat.</span></summary>
-          <div class="more">
-            <p lang="en">Stiff motion has one cause: every part starts and stops together.</p><p lang="id">Gerakan kaku penyebabnya satu: semua bagian mulai dan berhenti barengan.</p>
-            <p class="rule"><span lang="en">Drive the walk by distance travelled, not by time. That alone stops feet from sliding.</span><span lang="id">Langkah digerakkan oleh jarak, bukan waktu. Itu saja sudah bikin kaki nggak meluncur.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;My mascot walks like a robot.&rdquo;</span><span lang="id">&ldquo;Maskotku jalannya kaku kayak robot.&rdquo;</span></p>
-          </div>
-        </details>
-        <details>
-          <summary><code>touch-interactions</code> <span lang="en">Builds swipe, hold, drag and pinch that work with a finger.</span><span lang="id">Bikin geser, tahan, tarik, dan cubit yang enak dipakai jari.</span></summary>
-          <div class="more">
-            <p lang="en">Gestures built with a mouse in mind steal scrolling, lose the finger and fire by accident.</p><p lang="id">Gestur yang dibuat untuk mouse sering merebut scroll, lepas dari jari, dan kepencet sendiri.</p>
-            <p class="rule"><span lang="en">While the finger is down, the object follows it one to one. Ease only after release.</span><span lang="id">Selama jari menempel, benda ikut persis. Pelambatan cuma setelah dilepas.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;Dragging cards fights with scrolling.&rdquo;</span><span lang="id">&ldquo;Kartunya digeser malah ikut scroll.&rdquo;</span></p>
-          </div>
-        </details>
-      </div>
-    </div>
-    <div class="layer l3">
-      <div class="head"><h3><span lang="en">Look</span><span lang="id">Tampilan</span></h3><p lang="en">Only now does it get color.</p><p lang="id">Baru di sini dikasih warna.</p></div>
-      <div class="list">
-        <details>
-          <summary><code>visual-vocabulary</code> <span lang="en">Turns &quot;make it cooler&quot; into exact terms for light, camera, style and material.</span><span lang="id">Mengubah &quot;bikin lebih keren&quot; jadi istilah pasti untuk cahaya, kamera, gaya, dan material.</span></summary>
-          <div class="more">
-            <p lang="en">&quot;Epic and cinematic&quot; cannot be built or checked. &quot;Rim light from behind, the rest dark&quot; can.</p><p lang="id">&quot;Epik dan sinematik&quot; nggak bisa dibuat atau dicek. &quot;Rim light dari belakang, sisanya gelap&quot; bisa.</p>
-            <p class="rule"><span lang="en">If you cannot point at the rim light in the result, it is not there.</span><span lang="id">Kalau rim light-nya nggak bisa ditunjuk di hasilnya, berarti memang nggak ada.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;Make this scene more cinematic.&rdquo;</span><span lang="id">&ldquo;Bikin adegan ini lebih sinematik.&rdquo;</span></p>
-          </div>
-        </details>
-        <details>
-          <summary><code>effect-stack</code> <span lang="en">Adds effects one at a time, in order, each with a switch and a reason.</span><span lang="id">Menambah efek satu per satu, berurutan, masing-masing punya tombol dan alasan.</span></summary>
-          <div class="more">
-            <p lang="en">Adding ten effects at once hides which one ruined the picture.</p><p lang="id">Sepuluh efek sekaligus bikin susah tahu mana yang merusak gambar.</p>
-            <p class="rule"><span lang="en">If nobody can tell on from off during play, delete the effect.</span><span lang="id">Kalau nyala dan mati nggak ada bedanya saat dimainkan, hapus efeknya.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;Add rain and wet asphalt to my street.&rdquo;</span><span lang="id">&ldquo;Tambahin hujan dan aspal basah di jalannya.&rdquo;</span></p>
-          </div>
-        </details>
-        <details>
-          <summary><code>build-3d-scene</code> <span lang="en">Builds cutaways, miniatures and product viewers from an idea or a photo.</span><span lang="id">Bikin barang terbelah, miniatur, dan etalase 3D dari ide atau foto.</span></summary>
-          <div class="more">
-            <p lang="en">A model that only spins is a screensaver. A showpiece needs one thing worth touching.</p><p lang="id">Model yang cuma berputar itu screensaver. Adegan 3D butuh satu hal yang layak disentuh.</p>
-            <p class="rule"><span lang="en">Make the one touch work before materials.</span><span lang="id">Bikin satu sentuhannya jalan dulu, baru materialnya.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;Show how a lever rice cooker works, cut in half.&rdquo;</span><span lang="id">&ldquo;Tunjukin cara kerja rice cooker tuas, dibelah dua.&rdquo;</span></p>
-          </div>
-        </details>
-        <details>
-          <summary><code>name-that-effect</code> <span lang="en">Names the techniques in a screenshot and marks what is a guess.</span><span lang="id">Menyebut teknik di sebuah screenshot dan menandai mana yang tebakan.</span></summary>
-          <div class="more">
-            <p lang="en">Asked how a shot was made, a model will happily list ten techniques that are not there.</p><p lang="id">Ditanya cara bikin sebuah gambar, AI gampang menyebut sepuluh teknik yang sebenarnya nggak ada.</p>
-            <p class="rule"><span lang="en">A moving effect needs three frames in order. From one, movement is only a guess.</span><span lang="id">Efek bergerak butuh tiga gambar berurutan. Dari satu gambar, gerakannya cuma tebakan.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;How was this shot made? Do it in my scene.&rdquo;</span><span lang="id">&ldquo;Ini efeknya apa? Terapin di adeganku.&rdquo;</span></p>
-          </div>
-        </details>
-      </div>
-    </div>
-    <div class="layer l4">
-      <div class="head"><h3><span lang="en">Check</span><span lang="id">Pemeriksaan</span></h3><p lang="en">Before anyone hears the word "done".</p><p lang="id">Sebelum ada yang bilang "beres".</p></div>
-      <div class="list">
-        <details>
-          <summary><code>make-it-smooth</code> <span lang="en">Finds the bottleneck and speeds things up without changing the look.</span><span lang="id">Mencari sumber lambat dan melancarkannya tanpa mengubah tampilan.</span></summary>
-          <div class="more">
-            <p lang="en">Speeding things up is easy if you are allowed to make them ugly. Here the look is locked.</p><p lang="id">Bikin lancar itu gampang kalau boleh jadi jelek. Di sini tampilannya dikunci.</p>
-            <p class="rule"><span lang="en">Save three screenshots first. If a change shows, revert it or ask.</span><span lang="id">Simpan tiga screenshot dulu. Kalau ada yang berubah, balikin atau tanya.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;It stutters on my phone.&rdquo;</span><span lang="id">&ldquo;Patah-patah di HP-ku.&rdquo;</span></p>
-          </div>
-        </details>
-        <details>
-          <summary><code>audit-game</code> <span lang="en">Reviews a game with evidence. Has a catalog of 40 slop tells and a code scanner.</span><span lang="id">Menilai game dengan bukti. Ada katalog 40 ciri slop dan pemindai kode.</span></summary>
-          <div class="more">
-            <p lang="en">A list of forty small notes helps nobody. This one stops at seven, with evidence, and says what to keep.</p><p lang="id">Daftar empat puluh catatan kecil nggak membantu. Yang ini berhenti di tujuh, pakai bukti, dan bilang apa yang harus dipertahankan.</p>
-            <p class="rule"><span lang="en">The scanner finds 27 source patterns. Every hit is a lead, not a verdict.</span><span lang="id">Pemindainya mencari 27 pola di kode. Tiap temuan itu petunjuk, bukan vonis.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;Does this game look AI-made?&rdquo;</span><span lang="id">&ldquo;Game ini kelihatan buatan AI nggak?&rdquo;</span></p>
-          </div>
-        </details>
-        <details>
-          <summary><code>fresh-eyes</code> <span lang="en">Gets a cold second opinion, then checks each note before fixing.</span><span lang="id">Minta pendapat kedua dari nol, lalu mengecek tiap catatan sebelum dibenerin.</span></summary>
-          <div class="more">
-            <p lang="en">Whoever built it sees what they meant to build. A reviewer with no history sees what is there.</p><p lang="id">Yang bikin melihat apa yang ia maksud. Penilai yang baru datang melihat apa yang ada.</p>
-            <p class="rule"><span lang="en">Check every note against the current version before fixing. Reviewers misread things.</span><span lang="id">Cek tiap catatan ke versi sekarang sebelum dibenerin. Penilai juga bisa salah baca.</span></p>
-            <p class="say"><b><span lang="en">Try saying</span><span lang="id">Coba bilang</span></b> <span lang="en">&ldquo;Review this like someone seeing it for the first time.&rdquo;</span><span lang="id">&ldquo;Nilai ini kayak orang yang baru pertama lihat.&rdquo;</span></p>
-          </div>
-        </details>
+      <div class="hop">
+        <button type="button" id="prev" disabled><span lang="en">Previous roof</span><span lang="id">Atap sebelumnya</span></button>
+        <button type="button" id="next"><span lang="en">Next roof</span><span lang="id">Atap berikutnya</span></button>
       </div>
     </div>
   </section>
 
   <section id="install">
-    <h2><span lang="en">Install</span><span lang="id">Pasang</span></h2>
-    <p lang="en">Run these inside Claude Code, one after the other. The first adds the list, the second installs the skills from it.</p><p lang="id">Jalankan di dalam Claude Code, satu per satu. Yang pertama menambahkan daftarnya, yang kedua memasang skill-nya.</p>
-    <div class="cmd"><code>/plugin marketplace add nodezio-hq/greybox</code><button type="button" data-copy><span lang="en">Copy</span><span lang="id">Salin</span></button></div>
-    <div class="cmd"><code>/plugin install greybox@greybox</code><button type="button" data-copy><span lang="en">Copy</span><span lang="id">Salin</span></button></div>
-    <p lang="en">Only want one? Each folder in <code>skills/</code> works alone. Copy it to <code>~/.claude/skills/</code>.</p><p lang="id">Cuma mau satu? Tiap folder di <code>skills/</code> bisa jalan sendiri. Salin ke <code>~/.claude/skills/</code>.</p>
+    <h2><span lang="en">Take them home</span><span lang="id">Bawa pulang</span></h2>
+    <div>
+      <p lang="en">Type these in Claude Code, one after the other. Claude then picks the right skill by itself.</p><p lang="id">Ketik di Claude Code, satu per satu. Setelah itu Claude memilih sendiri skill yang cocok.</p>
+      <div class="cmd"><code>/plugin marketplace add nodezio-hq/greybox</code><button type="button" data-copy><span lang="en">Copy</span><span lang="id">Salin</span></button></div>
+      <div class="cmd"><code>/plugin install greybox@greybox</code><button type="button" data-copy><span lang="en">Copy</span><span lang="id">Salin</span></button></div>
+      <p lang="en">Free, MIT license. Guides cover Three.js, Babylon.js, Phaser, Godot, Unity and Unreal. Want only one skill? Copy its folder from <a href="https://github.com/nodezio-hq/greybox/tree/main/skills">GitHub</a>.</p><p lang="id">Gratis, lisensi MIT. Panduannya untuk Three.js, Babylon.js, Phaser, Godot, Unity, dan Unreal. Cuma mau satu skill? Salin foldernya dari <a href="https://github.com/nodezio-hq/greybox/tree/main/skills">GitHub</a>.</p>
+      <p lang="en">No skill can tell you your game is fun. Someone has to play it. We have tested the scanner and the install, and have not yet measured how much better finished games get.</p><p lang="id">Nggak ada skill yang bisa memastikan game-mu seru. Harus ada yang memainkannya. Kami sudah mengetes pemindai dan pemasangannya, dan belum mengukur seberapa jauh game jadinya membaik.</p>
+    </div>
   </section>
 
-  <section class="limits">
-    <h2><span lang="en">What it can’t do</span><span lang="id">Yang belum bisa</span></h2>
-    <p lang="en">It cannot tell you that your game is fun. A person has to play it. The code scanner and the packaging are tested; the effect on finished games has not been measured yet.</p><p lang="id">Skill ini nggak bisa memastikan game-mu seru. Harus ada orang yang memainkannya. Pemindai kode dan pemasangannya sudah dites; pengaruhnya ke game jadi belum diukur.</p>
-    <p lang="en">Guides cover Three.js, Babylon.js, Phaser, Godot, Unity and Unreal. For ordinary web pages, use <a href="https://slopvax.nodezio.com">slopvax</a> instead.</p><p lang="id">Panduannya mencakup Three.js, Babylon.js, Phaser, Godot, Unity, dan Unreal. Untuk halaman web biasa, pakai <a href="https://slopvax.nodezio.com">slopvax</a>.</p>
+  <section id="skills">
+    <h2><span lang="en">All twelve, for reading</span><span lang="id">Kedua belasnya, buat dibaca</span></h2>
+    <article class="row c0" id="s-build-game">
+      <h3><button type="button" data-visit="build-game">build-<wbr>game</button></h3>
+      <div>
+        <p class="what"><span lang="en">Plans and builds a playable game: one full loop first, looks later. Has guides for 17 genres and 6 engines.</span><span lang="id">Merancang dan membuat game yang bisa dimainkan: satu putaran utuh dulu, tampilan belakangan. Ada panduan 17 genre dan 6 engine.</span></p>
+        <p class="rule"><span lang="en">No menus, bloom or story until one full loop can be played, lost and restarted.</span><span lang="id">Belum ada menu, efek, atau cerita sebelum satu putaran bisa dimainkan, kalah, dan diulang.</span></p>
+        <p class="here"><span lang="en">A job. You now carry soup to the woman on the last roof, and big drops spill it.</span><span lang="id">Ada tugasnya. Sekarang kamu mengantar kuah ke ibu di atap terakhir, dan turun terlalu tinggi bikin tumpah.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">Make a small Phaser game about a night-shift tram driver.</span><span lang="id">Bikin game Phaser kecil tentang masinis trem sif malam.</span></q></p>
+    </article>
+    <article class="row c1" id="s-game-feel">
+      <h3><button type="button" data-visit="game-feel">game-<wbr>feel</button></h3>
+      <div>
+        <p class="what"><span lang="en">Tunes jumps, steering, hits, shake and camera, with starting values.</span><span lang="id">Menyetel lompatan, setir, pukulan, getaran, dan kamera, lengkap dengan angka awalnya.</span></p>
+        <p class="rule"><span lang="en">Coyote time 80 to 120 ms. Jump buffer 100 to 150 ms. Fall 1.5 to 2.5 times faster than you rise.</span><span lang="id">Coyote time 80 sampai 120 ms. Jump buffer 100 sampai 150 ms. Turun 1,5 sampai 2,5 kali lebih cepat daripada naik.</span></p>
+        <p class="here"><span lang="en">The jump. A quick tap is now a small hop, falling is faster, and pressing a bit early or late still counts.</span><span lang="id">Lompatannya. Pencet sebentar jadi lompatan kecil, turunnya lebih cepat, dan telat atau kecepetan sedikit tetap dihitung.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">The jump feels floaty. Fix it without adding effects.</span><span lang="id">Lompatannya melayang. Benerin tanpa nambah efek.</span></q></p>
+    </article>
+    <article class="row c2" id="s-character-motion">
+      <h3><button type="button" data-visit="character-motion">character-<wbr>motion</button></h3>
+      <div>
+        <p class="what"><span lang="en">Gives walks, wings, tails and cloth real weight.</span><span lang="id">Bikin langkah, sayap, ekor, dan kain terasa punya berat.</span></p>
+        <p class="rule"><span lang="en">Drive the walk by distance travelled, not by time. That alone stops feet from sliding.</span><span lang="id">Langkah digerakkan oleh jarak, bukan waktu. Itu saja sudah bikin kaki nggak meluncur.</span></p>
+        <p class="here"><span lang="en">Legs. The body leans into the run, squashes on landing, and the bowl arrives late.</span><span lang="id">Kaki. Badannya condong waktu lari, memendek waktu mendarat, dan mangkuknya telat ikut.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">My mascot walks like a robot.</span><span lang="id">Maskotku jalannya kaku kayak robot.</span></q></p>
+    </article>
+    <article class="row c3" id="s-touch-interactions">
+      <h3><button type="button" data-visit="touch-interactions">touch-<wbr>interactions</button></h3>
+      <div>
+        <p class="what"><span lang="en">Builds swipe, hold, drag and pinch that work with a finger.</span><span lang="id">Bikin geser, tahan, tarik, dan cubit yang enak dipakai jari.</span></p>
+        <p class="rule"><span lang="en">While the finger is down, the object follows it one to one. Ease only after release.</span><span lang="id">Selama jari menempel, benda ikut persis. Pelambatan cuma setelah dilepas.</span></p>
+        <p class="here"><span lang="en">Your finger. Drag sideways on the picture to run, flick up to jump. A mouse works too.</span><span lang="id">Jarimu. Geser ke samping di gambarnya buat lari, sentil ke atas buat lompat. Pakai mouse juga bisa.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">Dragging cards fights with scrolling.</span><span lang="id">Kartunya digeser malah ikut scroll.</span></q></p>
+    </article>
+    <article class="row c0" id="s-procedural-world">
+      <h3><button type="button" data-visit="procedural-world">procedural-<wbr>world</button></h3>
+      <div>
+        <p class="what"><span lang="en">Generates towns, forests and levels that look placed by someone.</span><span lang="id">Membuat kota, hutan, dan level otomatis yang kelihatan ditata orang.</span></p>
+        <p class="rule"><span lang="en">Place landmarks first, then the paths between them, then clusters, then scatter.</span><span lang="id">Taruh penanda dulu, lalu jalan di antaranya, lalu kelompok, baru sebaran.</span></p>
+        <p class="here"><span lang="en">The town behind. One block, one tank and one antenna, varied by a seed for each building.</span><span lang="id">Kota di belakang. Satu balok, satu tandon, satu antena, dibedakan dari angka acak tiap bangunan.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">Generate a street of shophouses, all different.</span><span lang="id">Bikin deretan ruko yang beda-beda.</span></q></p>
+    </article>
+    <article class="row c1" id="s-visual-vocabulary">
+      <h3><button type="button" data-visit="visual-vocabulary">visual-<wbr>vocabulary</button></h3>
+      <div>
+        <p class="what"><span lang="en">Turns &quot;make it cooler&quot; into exact terms for light, camera, style and material.</span><span lang="id">Mengubah &quot;bikin lebih keren&quot; jadi istilah pasti untuk cahaya, kamera, gaya, dan material.</span></p>
+        <p class="rule"><span lang="en">If you cannot point at the technique in the result, it is not there.</span><span lang="id">Kalau tekniknya nggak bisa ditunjuk di hasilnya, berarti memang nggak ada.</span></p>
+        <p class="here"><span lang="en">Color. &ldquo;Flat enamel sky, one low sun, dark figure in front&rdquo; got built. &ldquo;Make it pop&rdquo; would not have.</span><span lang="id">Warna. &ldquo;Langit cat rata, satu matahari rendah, orangnya gelap di depan&rdquo; bisa dibuat. &ldquo;Bikin wah&rdquo; nggak bisa.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">Make this scene more cinematic.</span><span lang="id">Bikin adegan ini lebih sinematik.</span></q></p>
+    </article>
+    <article class="row c2" id="s-effect-stack">
+      <h3><button type="button" data-visit="effect-stack">effect-<wbr>stack</button></h3>
+      <div>
+        <p class="what"><span lang="en">Adds effects one at a time, in order, each with a switch and a reason.</span><span lang="id">Menambah efek satu per satu, berurutan, masing-masing punya tombol dan alasan.</span></p>
+        <p class="rule"><span lang="en">If nobody can tell on from off during play, delete the effect.</span><span lang="id">Kalau nyala dan mati nggak ada bedanya saat dimainkan, hapus efeknya.</span></p>
+        <p class="here"><span lang="en">Steam, dust, splashes and a shake on hard landings. Each one tells you something about the soup or the drop.</span><span lang="id">Uap, debu, cipratan, dan getaran waktu mendarat keras. Semuanya ngasih tahu soal kuah atau tinggi jatuhnya.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">Add rain and wet asphalt to my street.</span><span lang="id">Tambahin hujan dan aspal basah di jalannya.</span></q></p>
+    </article>
+    <article class="row c3" id="s-build-3d-scene">
+      <h3><button type="button" data-visit="build-3d-scene">build-<wbr>3d-<wbr>scene</button></h3>
+      <div>
+        <p class="what"><span lang="en">Builds cutaways, miniatures and product viewers from an idea or a photo.</span><span lang="id">Bikin barang terbelah, miniatur, dan etalase 3D dari ide atau foto.</span></p>
+        <p class="rule"><span lang="en">Make the one thing people will touch work before any materials.</span><span lang="id">Bikin satu hal yang bakal disentuh orang jalan dulu, baru materialnya.</span></p>
+        <p class="here"><span lang="en">A wall came off. The skill makes real 3D cutaways; this flat one shows the idea.</span><span lang="id">Satu dinding dilepas. Skill-nya bikin potongan 3D sungguhan; yang datar ini cuma gambarannya.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">Show how a lever rice cooker works, cut in half.</span><span lang="id">Tunjukin cara kerja rice cooker tuas, dibelah dua.</span></q></p>
+    </article>
+    <article class="row c0" id="s-name-that-effect">
+      <h3><button type="button" data-visit="name-that-effect">name-<wbr>that-<wbr>effect</button></h3>
+      <div>
+        <p class="what"><span lang="en">Names the techniques in a screenshot and marks what is a guess.</span><span lang="id">Menyebut teknik di sebuah screenshot dan menandai mana yang tebakan.</span></p>
+        <p class="rule"><span lang="en">A moving effect needs three frames in order. From one, movement is only a guess.</span><span lang="id">Efek bergerak butuh tiga gambar berurutan. Dari satu gambar, gerakannya cuma tebakan.</span></p>
+        <p class="here"><span lang="en">Labels. Everything moving in the picture now has its proper name.</span><span lang="id">Label. Semua yang bergerak di gambar sekarang punya nama aslinya.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">How was this shot made? Do it in my scene.</span><span lang="id">Ini efeknya apa? Terapin di adeganku.</span></q></p>
+    </article>
+    <article class="row c1" id="s-make-it-smooth">
+      <h3><button type="button" data-visit="make-it-smooth">make-<wbr>it-<wbr>smooth</button></h3>
+      <div>
+        <p class="what"><span lang="en">Finds the bottleneck and speeds things up without changing the look.</span><span lang="id">Mencari sumber lambat dan melancarkannya tanpa mengubah tampilan.</span></p>
+        <p class="rule"><span lang="en">Save three screenshots first. If a change shows, revert it or ask.</span><span lang="id">Simpan tiga screenshot dulu. Kalau ada yang berubah, balikin atau tanya.</span></p>
+        <p class="here"><span lang="en">Nothing you can see. Shapes off screen are no longer drawn; the count is in the corner.</span><span lang="id">Nggak ada yang kelihatan berubah. Bentuk di luar layar nggak digambar lagi; jumlahnya ada di pojok.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">It stutters on my phone.</span><span lang="id">Patah-patah di HP-ku.</span></q></p>
+    </article>
+    <article class="row c2" id="s-audit-game">
+      <h3><button type="button" data-visit="audit-game">audit-<wbr>game</button></h3>
+      <div>
+        <p class="what"><span lang="en">Reviews a game with evidence. Has a catalog of 40 slop tells and a code scanner.</span><span lang="id">Menilai game dengan bukti. Ada katalog 40 ciri slop dan pemindai kode.</span></p>
+        <p class="rule"><span lang="en">At most seven findings, each with evidence. Always say what to keep.</span><span lang="id">Paling banyak tujuh temuan, semuanya pakai bukti. Selalu sebut apa yang harus dipertahankan.</span></p>
+        <p class="here"><span lang="en">An inspection. The skill&rsquo;s scanner checks this level&rsquo;s own code for 27 bad habits before every deploy.</span><span lang="id">Pemeriksaan. Pemindai dari skill ini mengecek kode level ini untuk 27 kebiasaan buruk tiap kali mau tayang.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">Does this game look AI-made?</span><span lang="id">Game ini kelihatan buatan AI nggak?</span></q></p>
+    </article>
+    <article class="row c3" id="s-fresh-eyes">
+      <h3><button type="button" data-visit="fresh-eyes">fresh-<wbr>eyes</button></h3>
+      <div>
+        <p class="what"><span lang="en">Gets a cold second opinion, then checks each note before fixing.</span><span lang="id">Minta pendapat kedua dari nol, lalu mengecek tiap catatan sebelum dibenerin.</span></p>
+        <p class="rule"><span lang="en">Check every note against the current version before fixing. Reviewers misread things.</span><span lang="id">Cek tiap catatan ke versi sekarang sebelum dibenerin. Penilai juga bisa salah baca.</span></p>
+        <p class="here"><span lang="en">Someone who was not there. Bring her the soup and hear what she thinks.</span><span lang="id">Orang yang nggak ikut bikin. Antar kuahnya dan dengar pendapatnya.</span></p>
+      </div>
+      <p class="say"><span lang="en">Say</span><span lang="id">Bilang</span> <q><span lang="en">Review this like someone seeing it for the first time.</span><span lang="id">Nilai ini kayak orang yang baru pertama lihat.</span></q></p>
+    </article>
   </section>
 </main>
 <footer>
-  <p><span lang="en">Made by</span><span lang="id">Dibuat oleh</span> <a href="https://nodezio.com">Nodezio</a>. <span lang="en">Several topics were inspired by the prompts at</span><span lang="id">Beberapa topiknya terinspirasi dari kumpulan prompt di</span> <a href="https://mrcreate.studio/perintah/">mrcreate.studio</a>.</p>
+  <p><span lang="en">Painted by</span><span lang="id">Dicat oleh</span> <a href="https://nodezio.com">Nodezio</a>. <span lang="en">For ordinary web pages, use</span><span lang="id">Untuk halaman web biasa, pakai</span> <a href="https://slopvax.nodezio.com">slopvax</a>. <span lang="en">Several topics came from the prompts at</span><span lang="id">Beberapa topiknya berawal dari kumpulan prompt di</span> <a href="https://mrcreate.studio/perintah/">mrcreate.studio</a>.</p>
 </footer>
 <script type="module" src="page.js"></script>
 <script type="module" src="game.js"></script>

@@ -7,6 +7,7 @@
 - Split out of the old skill: `build-game`, `game-feel`, `procedural-world`, `make-it-smooth`, `audit-game`.
 - `make-it-smooth` now locks the look and compares screenshots after each change.
 - Added an Indonesian README, a website and the MIT license.
+- Rebuilt the website as a level: each skill is a roof, and landing on it switches on what the skill teaches.
 
 ## 2.2.0
 
