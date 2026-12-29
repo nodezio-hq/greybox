@@ -1,8 +1,8 @@
 ---
-name: game-anti-slop
+name: game-no-slop
 description: Stops games from looking, playing and reading like generic AI output. Use when building, designing, auditing, polishing or optimizing a playable game in 2D or 3D with any engine (Three.js, Babylon.js, Phaser, Godot, Unity, Unreal, plain canvas), including gameplay, game feel, levels, art direction, rendering, HUD, audio, game text, accessibility and performance. Also use when a game "feels floaty", "looks AI-made", "looks like a tech demo", "is boring", "has no juice" or "runs slow".
 ---
-# Game Anti-Slop
+# Game No-Slop
 
 Game slop is what comes out when nobody made a decision: a capsule on a grid, purple bloom, a score that goes up, "Embark on your journey". It runs, and nobody plays it twice.
 

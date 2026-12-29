@@ -2,10 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { scanSource, scanPath, mask } from '../skills/game-anti-slop/scripts/slopscan.mjs';
+import { scanSource, scanPath, mask } from '../skills/game-no-slop/scripts/slopscan.mjs';
 
 const path = (p) => fileURLToPath(new URL(p, import.meta.url));
-const script = path('../skills/game-anti-slop/scripts/slopscan.mjs');
+const script = path('../skills/game-no-slop/scripts/slopscan.mjs');
 const run = (...args) => spawnSync(process.execPath, [script, ...args], { encoding: 'utf8' });
 const ids = (src, lang) => scanSource(src, lang).map((f) => f.id);
 

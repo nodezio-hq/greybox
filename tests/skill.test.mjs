@@ -6,14 +6,14 @@ import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const skill = join(root, 'skills', 'game-anti-slop');
+const skill = join(root, 'skills', 'game-no-slop');
 const read = (p) => readFileSync(p, 'utf8').replaceAll('\r\n', '\n');
 const md = (dir) => readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
   ['node_modules', '.git'].includes(e.name) ? [] : e.isDirectory() ? md(join(dir, e.name)) : e.name.endsWith('.md') ? [join(dir, e.name)] : []);
 
 test('frontmatter is valid', () => {
   const fm = read(join(skill, 'SKILL.md')).match(/^---\n([\s\S]*?)\n---\n/)[1];
-  assert.match(fm, /^name: game-anti-slop$/m);
+  assert.match(fm, /^name: game-no-slop$/m);
   const description = fm.match(/^description: (.+)$/m)[1];
   assert.ok(description.length <= 1024, `description is ${description.length} characters`);
   assert.ok(!description.includes(': '), 'an unquoted ": " breaks YAML');

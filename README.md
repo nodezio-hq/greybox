@@ -1,4 +1,4 @@
-# game-anti-slop
+# game-no-slop
 
 A skill for Claude Code that keeps games from coming out as generic AI output: the capsule on a grid, the purple bloom, the floaty jump, "Embark on your journey through Aetheria".
 
@@ -16,20 +16,20 @@ Neon, cubes and purple are allowed. They just need a reason.
 
 | Included | |
 | --- | --- |
-| [Slop catalog](skills/game-anti-slop/references/anti-patterns.md) | 40 tells with fixes: play, feel, honesty, look, text, tech |
-| [Starting values](skills/game-anti-slop/references/game-feel.md) | Coyote time, jump buffer, hitstop, shake and more, with what too low and too high feel like |
-| [Genres](skills/game-anti-slop/references/genres.md) | What 17 genres must get right first |
-| [Audit format](skills/game-anti-slop/references/audit.md) | At most seven findings, with evidence and what to keep |
-| [Engine guides](skills/game-anti-slop/engines/) | The mistakes specific to each engine |
-| [Scanner](skills/game-anti-slop/scripts/slopscan.mjs) | Finds tells in source code |
+| [Slop catalog](skills/game-no-slop/references/anti-patterns.md) | 40 tells with fixes: play, feel, honesty, look, text, tech |
+| [Starting values](skills/game-no-slop/references/game-feel.md) | Coyote time, jump buffer, hitstop, shake and more, with what too low and too high feel like |
+| [Genres](skills/game-no-slop/references/genres.md) | What 17 genres must get right first |
+| [Audit format](skills/game-no-slop/references/audit.md) | At most seven findings, with evidence and what to keep |
+| [Engine guides](skills/game-no-slop/engines/) | The mistakes specific to each engine |
+| [Scanner](skills/game-no-slop/scripts/slopscan.mjs) | Finds tells in source code |
 
 ## Install
 
 As a plugin, inside Claude Code:
 
 ```text
-/plugin marketplace add nodezio-hq/game-anti-slop
-/plugin install game-anti-slop@game-anti-slop
+/plugin marketplace add nodezio-hq/game-no-slop
+/plugin install game-no-slop@game-no-slop
 ```
 
 From a local clone, use the path to the clone in the first command instead.
@@ -37,7 +37,7 @@ From a local clone, use the path to the clone in the first command instead.
 Or copy only the skill folder:
 
 ```bash
-cp -r skills/game-anti-slop ~/.claude/skills/
+cp -r skills/game-no-slop ~/.claude/skills/
 ```
 
 ## Use
@@ -53,7 +53,7 @@ The skill loads by itself when you work on a game. You can also ask directly:
 It needs Node 18 or later, has no dependencies, and only reads files.
 
 ```bash
-node skills/game-anti-slop/scripts/slopscan.mjs path/to/game
+node skills/game-no-slop/scripts/slopscan.mjs path/to/game
 ```
 
 ```text

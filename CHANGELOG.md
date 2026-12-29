@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.2.0
+
+- Renamed from `game-anti-slop` to `game-no-slop`: repository, plugin, marketplace and skill folder.
+
 ## 2.1.0
 
 - `SKILL.md`: added working rules that cut rework and token use: staged builds, batching, small edits, cheapest check first and a short handoff file.
